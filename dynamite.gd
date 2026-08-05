@@ -9,7 +9,8 @@ var main_game_node: Node # Reference to your main world script
 @onready var cam_dynamite = $DynamiteCam
 @onready var explosion = $Explosion
 @onready var sprite = $CollisionShape2D/Sprite2D
-@onready var body = $CollisionShape2D
+@onready var body = $"."
+
 
 func _ready() -> void:
 	main_game_node = get_tree().current_scene 
@@ -21,6 +22,7 @@ func _ready() -> void:
 func _on_timer_timeout() -> void:
 	explosion.play("default")
 	sprite.visible = false
+	body.set_deferred("freeze", true) 
 	explode()
 
 func explode() -> void:
@@ -48,9 +50,9 @@ func explode() -> void:
 						var dist = center_pos.distance_to(tile_global_pos)
 						var damage_amount = 1.0
 						
-						if dist <= explosion_radius * 0.50:
+						if dist <= explosion_radius * 0.60:
 							damage_amount = 3.0
-						elif dist <= explosion_radius * 0.50:
+						elif dist <= explosion_radius * 0.40:
 							damage_amount = 2.0
 						else:
 							damage_amount = 1.0
