@@ -7,7 +7,7 @@ extends Node2D
 @export var world_size: Vector2i = Vector2i(500,500)
 @export var noise : FastNoiseLite
 
-
+var ore_spawns : Array[Ores]
 var broken_tiles_health: Dictionary
 var inventory = {
 	"soil" : 0,
@@ -19,6 +19,8 @@ func _ready() -> void:
 	randomize()
 	noise.seed = randi()
 	generate_world()
+	get_ores()
+	generate_ores()
 
 func _input(event):
 	if event is InputEventMouseButton and event.is_pressed():
@@ -31,7 +33,7 @@ func _input(event):
 				tile_name = data.get_custom_data("tile_name")
 				take_damage(tile_name,tile_pos)
 
-func get_snapped_position(global_pos: Vector2)->Vector2i:
+func get_snapped_position(global_pos: Vector2)->Vector2i: #This turns the location of the tile that the mouse is currently on into tile_pos
 	var local_pos = ground.to_local(global_pos)
 	var tile_pos = ground.local_to_map(local_pos)
 	return tile_pos
@@ -86,3 +88,39 @@ func tile_exist(noise_amount, threshold = 0) -> bool:
 	if noise_amount <= threshold:
 		return false
 	return true
+	
+func get_ores():
+	for tile in block.values():
+		if is_instance_of(tile, Ores):
+			ore_spawns.append(tile)
+	print(ore_spawns)
+	
+func place_ore_lump(start_pos: Vector2i, ore_type: String): #Also called the "Flood Fill Algorithm"
+	var size = randi_range(1,9)
+	var to_process = [start_pos]
+	var processed = {}
+	
+	while to_process.size() >  0 and size > 0:
+		var pos = to_process.pop_front()
+		
+		if processed.has(pos) or ground.get_cell_source_id(pos) == -1:
+			continue
+			
+		set_tile(pos, ore_type)
+		processed[pos] = true
+		size -= 1
+		
+		to_process.append(pos + Vector2i(1,0))
+		to_process.append(pos + Vector2i(-1,0))
+		to_process.append(pos + Vector2i(0,1))
+		to_process.append(pos + Vector2i(0,-1))
+		
+func generate_ores():
+	for x in range(world_size.x):
+		for y in range(world_size.y):
+			var pos =  Vector2i(x,y)
+			if ground.get_cell_source_id(pos) == -1: #If empty, pass
+				continue
+			for ore in ore_spawns:
+				if ore.min_depth <= y and y <= ore.max_depth and randf() < ore.chance:
+					place_ore_lump(pos, ore.tile_name)

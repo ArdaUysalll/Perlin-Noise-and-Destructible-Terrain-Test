@@ -6,6 +6,9 @@
 [ext_resource type="Resource" uid="uid://b302e80bfh2vr" path="res://Resources/Blocks/Soil.tres" id="3_7mycd"]
 [ext_resource type="Resource" uid="uid://cjagpjgnnm71c" path="res://Resources/Blocks/Stone.tres" id="4_lquwl"]
 [ext_resource type="Resource" uid="uid://6vb5q0u4e7v1" path="res://Resources/Blocks/Mud.tres" id="5_7mycd"]
+[ext_resource type="Resource" uid="uid://dpxhw4ko10ctw" path="res://Resources/Blocks/Copper.tres" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://0xu4j3iem2gc" path="res://Stones_ores_gems_without_grass.png" id="7_272bh"]
+[ext_resource type="Resource" uid="uid://be6cxq0vf4cry" path="res://Resources/Blocks/Iron.tres" id="7_kek77"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_272bh"]
 noise_type = 3
@@ -43,16 +46,58 @@ texture = ExtResource("1_ig7tw")
 8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 8:1/0/custom_data_0 = "stone"
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vw27"]
+texture = ExtResource("7_272bh")
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0/custom_data_0 = "copper"
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0/custom_data_0 = "copper"
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:1/0/custom_data_0 = "copper"
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0/custom_data_0 = "iron"
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0/custom_data_0 = "iron"
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.4173155, 0.5395775, 3.2374573, 0.8992939, 3.057598, 8, -3.5971746, 8)
+5:2/0/custom_data_0 = "iron"
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0/custom_data_0 = "gold"
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/0/custom_data_0 = "gold"
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.4173155, 0.5395775, 3.2374573, 0.8992939, 3.057598, 8, -3.5971746, 8)
+5:3/0/custom_data_0 = "gold"
+2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:8/0/custom_data_0 = "diamond"
+0:8/0 = 0
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:8/0/custom_data_0 = "diamond"
+5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.4173155, 0.5395775, 3.2374573, 0.8992939, 3.057598, 8, -3.5971746, 8)
+5:8/0/custom_data_0 = "diamond"
+
 [sub_resource type="TileSet" id="TileSet_dgfsc"]
 physics_layer_0/collision_layer = 1
 custom_data_layer_0/name = "tile_name"
 custom_data_layer_0/type = 4
 sources/0 = SubResource("TileSetAtlasSource_0xm2m")
+sources/2 = SubResource("TileSetAtlasSource_5vw27")
 
 [node name="Node2D" type="Node2D" unique_id=2145643524]
 script = ExtResource("1_1bvp3")
 block = Dictionary[String, ExtResource("2_lquwl")]({
 "": null,
+"copper": ExtResource("6_5vw27"),
+"iron": ExtResource("7_kek77"),
 "mud": ExtResource("5_7mycd"),
 "soil": ExtResource("3_7mycd"),
 "stone": ExtResource("4_lquwl")

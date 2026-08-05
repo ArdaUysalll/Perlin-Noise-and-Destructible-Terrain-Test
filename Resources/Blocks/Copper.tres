@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Ores" format=3 uid="uid://dpxhw4ko10ctw"]
+
+[ext_resource type="Script" uid="uid://dydx5lmc0rjl8" path="res://Ores.gd" id="1_7pqky"]
+
+[resource]
+script = ExtResource("1_7pqky")
+chance = 0.29
+min_depth = 5
+max_depth = 20
+tile_name = "copper"
+atlas_coords = Array[Vector2i]([Vector2i(2, 1), Vector2i(3, 1), Vector2i(5, 1)])
+source_id = 2
+metadata/_custom_type_script = "uid://dydx5lmc0rjl8"
