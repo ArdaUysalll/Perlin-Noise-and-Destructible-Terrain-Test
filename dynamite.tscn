@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://y8ng5aeub4vp"]
+
+[ext_resource type="Script" uid="uid://4id5ttvbhqne" path="res://dynamite.gd" id="1_iljgi"]
+[ext_resource type="Texture2D" uid="uid://cctlmjiyrpnsc" path="res://assets/bomba.png" id="2_xfh6t"]
+[ext_resource type="Texture2D" uid="uid://b4pf6b2foxi4q" path="res://assets/Explosion/4.png" id="3_kuujt"]
+[ext_resource type="Texture2D" uid="uid://dr11sepkf3r40" path="res://assets/Explosion/5.png" id="4_sxxsn"]
+[ext_resource type="Texture2D" uid="uid://bkpuw30mjwqth" path="res://assets/Explosion/6.png" id="5_0uglm"]
+[ext_resource type="Texture2D" uid="uid://bbc836crxxdrh" path="res://assets/Explosion/7.png" id="6_uy6oj"]
+[ext_resource type="Texture2D" uid="uid://juma74q7heo0" path="res://assets/Explosion/8.png" id="7_e6ku8"]
+[ext_resource type="Texture2D" uid="uid://gn2xulqijpwr" path="res://assets/Explosion/9.png" id="8_n8yj3"]
+[ext_resource type="Texture2D" uid="uid://d1niwf3tp0gwj" path="res://assets/Explosion/10.png" id="9_aitpt"]
+[ext_resource type="Texture2D" uid="uid://cl887706fr67n" path="res://assets/Explosion/11.png" id="10_ib768"]
+[ext_resource type="Texture2D" uid="uid://bcnici38dlkk2" path="res://assets/Explosion/12.png" id="11_lfo61"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dgfsc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dgfsc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kuujt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sxxsn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0uglm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_uy6oj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_e6ku8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_n8yj3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_aitpt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ib768")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_lfo61")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="dynamite" type="RigidBody2D" unique_id=610794169]
+script = ExtResource("1_iljgi")
+explosion_radius = 100.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1821297564]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=452635230]
+position = Vector2(18, 41)
+scale = Vector2(1.36, 1.36)
+shape = SubResource("CircleShape2D_dgfsc")
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D" unique_id=1781277547]
+position = Vector2(-2.8481011, -6.487342)
+scale = Vector2(0.15822785, 0.15822785)
+texture = ExtResource("2_xfh6t")
+
+[node name="DynamiteCam" type="Camera2D" parent="." unique_id=153244277]
+physics_interpolation_mode = 2
+position = Vector2(20, 54)
+zoom = Vector2(2.5, 2.5)
+
+[node name="Explosion" type="AnimatedSprite2D" parent="." unique_id=378219210]
+position = Vector2(18, 41.000004)
+scale = Vector2(0.245, 0.245)
+sprite_frames = SubResource("SpriteFrames_dgfsc")

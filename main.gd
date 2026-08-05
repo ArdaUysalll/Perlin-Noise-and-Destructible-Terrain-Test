@@ -22,23 +22,26 @@ func _ready() -> void:
 	get_ores()
 	generate_ores()
 
+
+
+var dynamite_scene = preload("res://dynamite.tscn")
+var bomb_in_scene = false
 func _input(event):
 	if event is InputEventMouseButton and event.is_pressed():
-		var tile_pos = get_snapped_position(get_global_mouse_position())
-		
-		if event.button_index == MOUSE_BUTTON_LEFT:
-			var data = ground.get_cell_tile_data(tile_pos)
-			var tile_name
-			if data:
-				tile_name = data.get_custom_data("tile_name")
-				take_damage(tile_name,tile_pos)
+			# Checks if player left-clicks the mouse
+		if  bomb_in_scene == false :
+			var new_bomb = dynamite_scene.instantiate()
+			new_bomb.global_position = get_global_mouse_position()
+			bomb_in_scene = true
+			add_child(new_bomb)
+			new_bomb.tree_exited.connect(_on_child_destroyed)
 
 func get_snapped_position(global_pos: Vector2)->Vector2i: #This turns the location of the tile that the mouse is currently on into tile_pos
 	var local_pos = ground.to_local(global_pos)
 	var tile_pos = ground.local_to_map(local_pos)
 	return tile_pos
 
-func take_damage(tile_name : StringName, tile_pos : Vector2i, amount : float = 1):
+func take_damage(tile_name : StringName, tile_pos : Vector2i, amount : float = 1): 
 	if tile_pos not in broken_tiles_health: 
 		broken_tiles_health[tile_pos] = block[tile_name].health - amount
 	else:
@@ -58,7 +61,7 @@ func take_damage(tile_name : StringName, tile_pos : Vector2i, amount : float = 1
 		next_tile = block[tile_name].atlas_coords[difference]
 		ground.set_cell(tile_pos , block[tile_name].source_id , next_tile)
 		
-func _physics_process(delta: float) -> void:
+func _physics_process(delta: float) -> void: #This is just the inventory UI
 	soil.text = "Soil: " + str(inventory["soil"])
 	mud.text = "Mud: " + str(inventory["mud"])
 	stone.text = "Stone: " + str(inventory["stone"])
@@ -124,3 +127,6 @@ func generate_ores():
 			for ore in ore_spawns:
 				if ore.min_depth <= y and y <= ore.max_depth and randf() < ore.chance:
 					place_ore_lump(pos, ore.tile_name)
+
+func _on_child_destroyed():
+	bomb_in_scene = false
