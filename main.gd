@@ -4,6 +4,10 @@ extends Node2D
 @onready var stone = $CanvasLayer/Stone
 @export var block : Dictionary[String, BlockData]
 @onready var ground = $Ground
+@export var world_size: Vector2i = Vector2i(500,500)
+@export var noise : FastNoiseLite
+
+
 var broken_tiles_health: Dictionary
 var inventory = {
 	"soil" : 0,
@@ -11,6 +15,10 @@ var inventory = {
 	"stone" : 0	
 }
 
+func _ready() -> void:
+	randomize()
+	noise.seed = randi()
+	generate_world()
 
 func _input(event):
 	if event is InputEventMouseButton and event.is_pressed():
@@ -48,8 +56,33 @@ func take_damage(tile_name : StringName, tile_pos : Vector2i, amount : float = 1
 		next_tile = block[tile_name].atlas_coords[difference]
 		ground.set_cell(tile_pos , block[tile_name].source_id , next_tile)
 		
-	
 func _physics_process(delta: float) -> void:
 	soil.text = "Soil: " + str(inventory["soil"])
 	mud.text = "Mud: " + str(inventory["mud"])
 	stone.text = "Stone: " + str(inventory["stone"])
+
+func set_tile(cell_pos: Vector2i, tile_name: String):
+	if block.has(tile_name):
+		ground.set_cell(cell_pos, block[tile_name].source_id, block[tile_name].atlas_coords[0])
+		
+func get_block_type(y : int):
+	if y <= 20:
+		return "soil"
+	elif y<= 50 + 20:
+		return "mud"
+	else:
+		return "stone"
+
+func generate_world ():
+	for x in range(world_size.x):
+		for y in range(world_size.y):
+			var pos = Vector2i(x,y)
+			var block_pos = get_block_type(y)
+			if tile_exist(noise.get_noise_2d(pos.x, pos.y)):
+				set_tile(pos, block_pos)
+			
+
+func tile_exist(noise_amount, threshold = 0) -> bool:
+	if noise_amount <= threshold:
+		return false
+	return true
